@@ -15,10 +15,10 @@ A versão **0.1.3** é compatível com a edição Steam para Windows x64, App ID
 
 1. Baixe o ZIP e o SHA-256 na página de [Releases do GitHub](https://github.com/BatataNub048/Winx-remap/releases). Confira o ZIP com `certutil -hashfile "Winx Control Overhaul - 0.1.3.zip" SHA256` e compare com o hash publicado.
 2. Feche o jogo, extraia o ZIP inteiro e abra **Install.bat**. Confirme a pasta detectada ou selecione a pasta do `WCMQ.exe` em `steamapps/common` na biblioteca Steam.
-3. Escolha **1** para instalar ou atualizar. Quando necessário, o instalador baixa a versão oficial fixada do carregador. O primeiro download requer internet. É possível fornecer o ZIP oficial correspondente por `-LoaderZip` ao chamar o script diretamente.
+3. Escolha **1** para instalar ou atualizar. Quando necessário, o instalador baixa a versão oficial fixada do carregador e verifica o SHA-256 antes de extrair. O primeiro download requer internet.
 4. Inicie o jogo pela Steam. Use **2** ou **3** para trocar de perfil, **4** para verificar a build e o DLL, **5** para coletar diagnóstico e **6** para desinstalar com o jogo fechado.
 
-O BAT usa o Windows PowerShell 5.1 e respeita a política de execução do sistema. Em modo Restricted, ou quando o Windows exige assinatura, o script sem assinatura pode ser bloqueado. Use um ambiente autorizado a executá-lo. O instalador usa as permissões normais da biblioteca Steam.
+O BAT abre `WinxSetup.exe`, que usa o .NET Framework 4.x incluído no Windows 10 e 11. O instalador usa as permissões normais da biblioteca e mantém a política do PowerShell. As proteções normais do Windows ainda podem restringir executáveis sem assinatura. A [instalação manual](docs/MANUAL.md) usa o Explorador de Arquivos e a ferramenta de verificação do Windows.
 
 ## Configuração
 

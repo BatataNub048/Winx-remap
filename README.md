@@ -15,10 +15,10 @@ An unofficial community mod for **Winx Club – Moonlight Quest**. It is indepen
 
 1. Download the installer ZIP and its SHA-256 from [GitHub Releases](https://github.com/BatataNub048/Winx-remap/releases). Verify the ZIP with `certutil -hashfile "Winx Control Overhaul - 0.1.3.zip" SHA256` and compare the result with the published checksum.
 2. Close the game, extract the entire ZIP and open **Install.bat**. Confirm the detected game folder or select the folder containing `WCMQ.exe` under a Steam library's `steamapps/common`.
-3. Choose **1** to install or update. The installer downloads the official pinned loader if needed. An internet connection is necessary for the first download. You can provide the matching official ZIP with `-LoaderZip` when invoking the script directly.
+3. Choose **1** to install or update. The installer downloads the official pinned loader when needed and verifies its SHA-256 before extraction. The first download requires internet access.
 4. Start the game through Steam. Use **2** or **3** to switch profiles, **4** to check the build and installed DLL, **5** to collect diagnostics, or **6** to uninstall with the game closed.
 
-The BAT uses Windows PowerShell 5.1. It respects Windows execution policy, so Windows can block the unsigned script under Restricted or a signing policy. Use an environment authorized to run it. The installer uses normal write permissions for the Steam library.
+The BAT opens `WinxSetup.exe`, which uses the .NET Framework 4.x built into Windows 10 and 11. The installer uses ordinary library write permissions and leaves PowerShell policy untouched. Windows can still restrict unsigned executables under its normal safeguards. The [manual installation](docs/MANUAL.md) uses File Explorer and Windows checksum tools.
 
 ## Configure
 

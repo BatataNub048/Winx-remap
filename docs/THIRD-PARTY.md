@@ -14,6 +14,8 @@ Other components of the official upstream archive, including its bundled runtime
 
 Os demais componentes do ZIP oficial, incluindo o runtime e o Doorstop, seguem os seus próprios termos. As referências Unity e do jogo são locais. Os glifos são gerados em execução usando o Windows, sem distribuição de fontes ou assets do jogo.
 
+The project notices acknowledge the LGPL libraries used at runtime, preserve upstream notices and keep the library files separate and replaceable. The project adds no terms restricting debugging modifications to those libraries. A future release bundling upstream binaries would need its own notice and corresponding-source review under the exact license of each bundled component. The standalone installer uses the system .NET Framework and ships no Microsoft runtime. / O instalador usa o .NET Framework do sistema. Os avisos das bibliotecas LGPL são preservados, e os arquivos permanecem separados e substituíveis. Uma eventual redistribuição de binários de terceiros exigiria nova revisão dos avisos e das obrigações de código-fonte.
+
 ## Recommendation pending approval / Recomendação pendente
 
 **MIT for the project's own code, scripts and documentation**. It permits modification and redistribution with attribution. The runtime references separately replaceable libraries, and the package preserves their independent notices and upstream source links. MIT would apply only to project-owned material. Approval from the maintainer and inclusion of the agreed license text are required before public release. These notices do not grant a project license.

@@ -20,6 +20,19 @@ O responsável pelo projeto confirmou as correções jogando na build 27062186. 
 | Game files and saves | All three protected game binaries in the fixture retained the original hashes. The synthetic save sentinel remained identical. / Os três arquivos originais da cópia e o save simulado mantiveram os hashes. |
 | Public DLL startup | BepInEx loaded 0.1.3 in the isolated Unity lab and registered 18 readers. / O DLL público carregou no laboratório isolado. |
 
-The installer logic ran in Windows PowerShell 5.1 from the extracted files via a test harness. The direct BAT route was blocked by the machine's Restricted policy. Full double-click installation on a different physical PC, live game-open refusal, first-run network download through the installer and campaign with the public DLL are pending. The official loader endpoint responded over HTTPS. The tests used a local copy of its pinned archive.
+The table above records the previous PowerShell candidate. The current `Install.bat` launches a compiled .NET Framework executable. The results below apply to the current public package.
 
-A lógica do instalador rodou em Windows PowerShell 5.1 por uma sonda, usando os arquivos extraídos. A execução direta do BAT foi bloqueada pela política Restricted. Permanecem pendentes o duplo clique em outro PC físico, a recusa com o jogo real em execução, o primeiro download de ponta a ponta pelo instalador e a campanha com o DLL público. O endpoint oficial respondeu por HTTPS e os testes usaram uma cópia local do ZIP fixado.
+A tabela acima registra o candidato anterior em PowerShell. O `Install.bat` atual abre um executável .NET Framework. Os resultados abaixo são do pacote público atual.
+
+## Final installer and public binary / Instalador final e DLL público
+
+| Scenario / Cenário | Evidence / Evidência |
+|---|---|
+| BAT on the test Windows host | Ran from Command Prompt with scripted responses, directly from an extracted ZIP in an independent folder with spaces, accents and shell metacharacters. Windows PowerShell was Restricted. / BAT executado pelo Prompt com respostas automatizadas, sem alterar a política Restricted. |
+| Cold BepInEx download | Actual HTTPS download into an empty state directory. The SHA-256 matched the pinned official archive. / Download real em estado vazio e SHA-256 fixado conferido. |
+| Clean install, split and uninstall | Secondary library fixture with the three verified game files, a Steam manifest and a synthetic save. Both loader and plugin installed, split enabled, then owned files removed. Original file and save sentinel hashes matched. / Instalação e remoção completas no cenário simulado, com hashes originais inalterados. |
+| Real Steam installation | The final executable autodetected Steam, updated the registered installation, kept the existing split configuration and wrote a verified backup. Steam launched build 27062186 and BepInEx loaded the exact public DLL, registering 18 readers and recognizing keyboard/mouse. / Atualização e inicialização reais na Steam com o DLL público. |
+| Real game-open guard and integrity | A running real WCMQ blocked an attempted fixture install. On the official installation all ten recorded original files, saves and the existing JSON matched their pre-test hashes. / Abertura real bloqueou instalação no cenário simulado. Originais, saves e JSON reais conferiram. |
+| Build privacy | The public 0.1.3 artifact retains the validated DLL bytes outside the CodeView PDB-path field. A separate minimal sample built reproducibly with PDB output disabled. / Somente o caminho CodeView foi alterado no DLL público. O procedimento sem PDB passou em amostra separada. |
+
+Pending for this installer: testing a second physical Windows PC and running the public DLL in campaign. Campaign checks include split controls, interaction glyphs, and the spell HUD. No campaign save was opened for this validation. Previously passing legacy-installer edge cases are historical evidence, separate from tests of the current executable. / Pendem teste em outro PC físico, controles e prompts em campanha com o DLL público e os cenários adicionais da ferramenta anterior que ainda não foram exercitados no executável atual.
