@@ -1,0 +1,8 @@
+{
+  "profile": "original",
+  "probe": false,
+  "interactionDiagnostics": false,
+  "jump": ["<Keyboard>/space"],
+  "interact": ["<Keyboard>/f"],
+  "flightKeyWhenFReserved": "<Keyboard>/g"
+}

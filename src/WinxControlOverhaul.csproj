@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+  </PropertyGroup>
+  <Target Name="RequireGameReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(GameRoot)\BepInEx\interop\Assembly-CSharp.dll')"
+           Text="Set -p:GameRoot to a local compatible installation with generated BepInEx interop assemblies." />
+  </Target>
+  <ItemGroup>
+    <EmbeddedResource Include="../compatibility.json" LogicalName="WinxControlOverhaul.compatibility.json" />
+    <Reference Include="BepInEx.Core" HintPath="$(GameRoot)\BepInEx\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(GameRoot)\BepInEx\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(GameRoot)\BepInEx\core\0Harmony.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Runtime" HintPath="$(GameRoot)\BepInEx\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(GameRoot)\BepInEx\interop\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Unity.InputSystem" HintPath="$(GameRoot)\BepInEx\interop\Unity.InputSystem.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameRoot)\BepInEx\interop\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.InputModule" HintPath="$(GameRoot)\BepInEx\interop\UnityEngine.InputModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(GameRoot)\BepInEx\interop\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="Il2Cppmscorlib" HintPath="$(GameRoot)\BepInEx\interop\Il2Cppmscorlib.dll" Private="false" Aliases="Il2CppCore" />
+  </ItemGroup>
+</Project>
+
+
+

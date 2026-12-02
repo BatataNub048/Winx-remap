@@ -1,0 +1,8 @@
+* text=auto
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+docs/licenses/*.txt -text -whitespace
+src/Plugin.cs whitespace=-blank-at-eof
+src/InputManager.cs whitespace=-blank-at-eof
+src/Profile.cs whitespace=-blank-at-eof
+src/WinxControlOverhaul.csproj whitespace=-blank-at-eof
