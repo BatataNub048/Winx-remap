@@ -2,6 +2,8 @@
 
 [Leia em português brasileiro](README.pt-BR.md)
 
+The project's code, scripts, and documentation are licensed under the [MIT License](LICENSE). Third-party components retain their [own terms](docs/THIRD-PARTY.md).
+
 An unofficial community mod for **Winx Club – Moonlight Quest**. It is independent of the game's developers and publishers.
 
 **0.1.3** supports the Windows x64 Steam edition, App ID **5189950**, build **27062186** (Unity 6000.3.18f1, IL2CPP). New Steam builds require verification before installation.
@@ -13,7 +15,7 @@ An unofficial community mod for **Winx Club – Moonlight Quest**. It is indepen
 
 ## Install, update, or remove
 
-1. Download the installer ZIP and its SHA-256 from [GitHub Releases](https://github.com/BatataNub048/Winx-remap/releases). Verify the ZIP with `certutil -hashfile "Winx Control Overhaul - 0.1.3.zip" SHA256` and compare the result with the published checksum.
+1. Download the installer ZIP and its SHA-256 from [GitHub Releases](https://github.com/BatataNub048/Winx-remap/releases). Verify the ZIP with `certutil -hashfile Winx-Control-Overhaul-0.1.3.zip SHA256` and compare the result with the published checksum.
 2. Close the game, extract the entire ZIP and open **Install.bat**. Confirm the detected game folder or select the folder containing `WCMQ.exe` under a Steam library's `steamapps/common`.
 3. Choose **1** to install or update. The installer downloads the official pinned loader when needed and verifies its SHA-256 before extraction. The first download requires internet access.
 4. Start the game through Steam. Use **2** or **3** to switch profiles, **4** to check the build and installed DLL, **5** to collect diagnostics, or **6** to uninstall with the game closed.

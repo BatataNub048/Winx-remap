@@ -1,4 +1,4 @@
-# Dependencies and license proposal / Dependências e proposta de licença
+# Dependencies and licensing / Dependências e licenciamento
 
 The installer ZIP contains the Winx Control Overhaul plugin and project files. On installation it obtains the original upstream Windows x64 BepInEx IL2CPP archive over HTTPS and verifies SHA-256 `5B63D7D0E92A2448CCD13B738FF95FF1CC1026C6D718555D4DF8E6C824953AC4`. No upstream runtime DLLs or game files are included in this ZIP. The unmodified loader is installed as separate files. The links below provide upstream source and license terms.
 
@@ -16,8 +16,8 @@ Os demais componentes do ZIP oficial, incluindo o runtime e o Doorstop, seguem o
 
 The project notices acknowledge the LGPL libraries used at runtime, preserve upstream notices and keep the library files separate and replaceable. The project adds no terms restricting debugging modifications to those libraries. A future release bundling upstream binaries would need its own notice and corresponding-source review under the exact license of each bundled component. The standalone installer uses the system .NET Framework and ships no Microsoft runtime. / O instalador usa o .NET Framework do sistema. Os avisos das bibliotecas LGPL são preservados, e os arquivos permanecem separados e substituíveis. Uma eventual redistribuição de binários de terceiros exigiria nova revisão dos avisos e das obrigações de código-fonte.
 
-## Recommendation pending approval / Recomendação pendente
+## Project license / Licença do projeto
 
-**MIT for the project's own code, scripts and documentation**. It permits modification and redistribution with attribution. The runtime references separately replaceable libraries, and the package preserves their independent notices and upstream source links. MIT would apply only to project-owned material. Approval from the maintainer and inclusion of the agreed license text are required before public release. These notices do not grant a project license.
+The [MIT License](../LICENSE) covers the project's own code, scripts, and documentation. The dependencies listed above retain their original licenses.
 
-**MIT para o código, os scripts e a documentação próprios do projeto**. Permite modificação e redistribuição com atribuição. As bibliotecas permanecem separadas e substituíveis, com os avisos e links de código-fonte próprios. A adoção e o texto final dependem de aprovação antes da publicação.
+A [licença MIT](../LICENSE) cobre o código, os scripts e a documentação próprios do projeto. As dependências listadas acima conservam as respectivas licenças.

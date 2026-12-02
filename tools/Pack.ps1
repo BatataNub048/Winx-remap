@@ -12,7 +12,7 @@ if ((Get-FileHash -LiteralPath $ValidatedDll).Hash -ne $expected) { throw 'Unexp
 $output = (Get-Item -LiteralPath $OutputDirectory).FullName
 $stage = Join-Path ([IO.Path]::GetTempPath()) ('wco-installer-' + [Guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($stage)
-$files = @('Install.bat','README.md','README.pt-BR.md','compatibility.json','config/WinxControlOverhaul.json',
+$files = @('Install.bat','LICENSE','README.md','README.pt-BR.md','compatibility.json','config/WinxControlOverhaul.json',
     'docs/MANUAL.md','docs/THIRD-PARTY.md','docs/BUILD.md','docs/VALIDATION.md','docs/RELEASE-v0.1.3.md',
     'docs/licenses/BepInEx.txt','docs/licenses/HarmonyX.txt','docs/licenses/Il2CppInterop.txt')
 foreach ($entry in $files) {
@@ -45,7 +45,7 @@ $entries = Get-ChildItem -LiteralPath $stage -File -Recurse | Sort-Object FullNa
 }
 [IO.File]::WriteAllText((Join-Path $stage 'manifest.json'), (@{ version = '0.1.3'; files = @($entries) } | ConvertTo-Json -Depth 5))
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$zip = Join-Path $output 'Winx Control Overhaul - 0.1.3.zip'
+$zip = Join-Path $output 'Winx-Control-Overhaul-0.1.3.zip'
 [IO.Compression.ZipFile]::CreateFromDirectory($stage, $zip)
 "$((Get-FileHash -LiteralPath $zip).Hash)  $([IO.Path]::GetFileName($zip))" |
     Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
